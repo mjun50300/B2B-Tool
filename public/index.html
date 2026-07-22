@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseFlow | B2B Corporate Wellness CRM & Sales Enablement Platform</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Config for Wellness Palettes -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fbf9',
+                            100: '#dcf6f1',
+                            200: '#b9ece3',
+                            300: '#88dcce',
+                            400: '#56c5b4',
+                            500: '#38a897',
+                            600: '#2a8779',
+                            700: '#256d62',
+                            800: '#215750',
+                            900: '#1f4943',
+                            950: '#0b2a26',
+                        },
+                        slate: {
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Custom scrollbar for beautiful dashboard lists */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-slate-800">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 bg-slate-950 text-slate-200 flex flex-col h-full border-r border-slate-800 shrink-0">
+        <!-- Logo Header -->
+        <div class="p-6 border-b border-slate-800 flex items-center space-x-3">
+            <div class="w-10 h-10 bg-gradient-to-tr from-brand-400 to-brand-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-brand-500/20">
+                <i class="fa-solid fa-heart-pulse text-xl"></i>
+            </div>
+            <div>
+                <h1 class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white to-brand-300 bg-clip-text text-transparent">PulseFlow</h1>
+                <p class="text-[10px] text-slate-400 tracking-wider uppercase font-semibold">B2B Wellness Sales</p>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+            <p class="text-[10px] px-3 font-bold uppercase text-slate-500 tracking-widest mb-2">Core Dashboard</p>
+
+            <button onclick="switchTab('crm')" id="nav-crm" class="tab-btn w-full flex items-center px-3 py-3 rounded-lg text-sm font-medium transition-all bg-brand-600 text-white shadow-md shadow-brand-700/20">
+                <i class="fa-solid fa-address-book w-5 text-center mr-3 text-brand-200"></i>
+                <span>CRM Lead Manager</span>
+            </button>
+
+            <p class="text-[10px] px-3 font-bold uppercase text-slate-500 tracking-widest pt-6 mb-2">Lead Prospecting</p>
+
+            <button onclick="switchTab('prospector')" id="nav-prospector" class="tab-btn w-full flex items-center px-3 py-3 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition-all">
+                <i class="fa-solid fa-magnifying-glass-chart w-5 text-center mr-3"></i>
+                <span>Mock AI Finder</span>
+            </button>
+
+            <p class="text-[10px] px-3 font-bold uppercase text-slate-500 tracking-widest pt-6 mb-2">Outreach & Sales</p>
+
+            <button onclick="switchTab('emails')" id="nav-emails" class="tab-btn w-full flex items-center px-3 py-3 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition-all">
+                <i class="fa-solid fa-paper-plane w-5 text-center mr-3"></i>
+                <span>B2B Email Sequencer</span>
+            </button>
+
+            <button onclick="switchTab('scripts')" id="nav-scripts" class="tab-btn w-full flex items-center px-3 py-3 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition-all">
+                <i class="fa-solid fa-phone-volume w-5 text-center mr-3"></i>
+                <span>Cold Call Scripts</span>
+            </button>
+
+            <p class="text-[10px] px-3 font-bold uppercase text-slate-500 tracking-widest pt-6 mb-2">Enablement & Pitch</p>
+
+            <button onclick="switchTab('calculator')" id="nav-calculator" class="tab-btn w-full flex items-center px-3 py-3 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition-all">
+                <i class="fa-solid fa-calculator w-5 text-center mr-3"></i>
+                <span>Wellness ROI Calculator</span>
+            </button>
+
+            <button onclick="switchTab('deck')" id="nav-deck" class="tab-btn w-full flex items-center px-3 py-3 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition-all">
+                <i class="fa-solid fa-person-chalkboard w-5 text-center mr-3"></i>
+                <span>Program Pitch Deck</span>
+            </button>
+        </nav>
+
+        <!-- User/Rep Footer -->
+        <div class="p-4 border-t border-slate-800 bg-slate-950/60 flex items-center space-x-3">
+            <div class="w-9 h-9 bg-brand-500 rounded-full flex items-center justify-center font-bold text-white text-sm">
+                JS
+            </div>
+            <div class="overflow-hidden">
+                <p class="text-sm font-medium text-white truncate">John Salesperson</p>
+                <p class="text-[11px] text-brand-400 font-semibold">PulseFlow Enterprise Advisor</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col h-full bg-slate-50 overflow-hidden relative">
+        <!-- Top Navigation / Header -->
+        <header class="h-16 bg-white border-b border-slate-200 px-8 flex items-center justify-between shrink-0">
+            <div class="flex items-center space-x-2">
+                <span id="breadcrumb-category" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Dashboard</span>
+                <span class="text-slate-300 text-sm">/</span>
+                <span id="breadcrumb-title" class="text-sm font-bold text-slate-800">CRM Lead Manager</span>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-2 text-xs text-slate-500 bg-slate-100 py-1.5 px-3 rounded-full font-medium">
+                    <span class="w-2 h-2 bg-emerald-500 rounded-full animate-ping"></span>
+                    <span>Server: Connected</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Inner Scrollable Content Views -->
+        <div class="flex-1 overflow-y-auto p-8" id="content-views">
+
+            <!-- VIEW 1: CRM LEAD MANAGER -->
+            <section id="view-crm" class="tab-content block space-y-6">
+                <!-- Header Card with quick summary -->
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total CRM Leads</p>
+                            <h3 id="stat-total" class="text-2xl font-black text-slate-800 mt-1">0</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Emailed Leads</p>
+                            <h3 id="stat-emailed" class="text-2xl font-black text-slate-800 mt-1">0</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Called Leads</p>
+                            <h3 id="stat-called" class="text-2xl font-black text-slate-800 mt-1">0</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Meetings Booked</p>
+                            <h3 id="stat-meetings" class="text-2xl font-black text-slate-800 mt-1">0</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Conversion Rate</p>
+                            <h3 id="stat-conversion" class="text-2xl font-black text-slate-800 mt-1">0%</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Actions and CRM Table Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                    <!-- LEFT COLUMN: ADD MANUAL LEAD FORM -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <h4 class="font-bold text-slate-800 flex items-center text-base">
+                                <i class="fa-solid fa-user-plus text-brand-500 mr-2"></i> Capture B2B Corporate Lead
+                            </h4>
+                            <span class="text-[10px] bg-brand-50 text-brand-700 font-extrabold uppercase px-2 py-0.5 rounded">Manual</span>
+                        </div>
+
+                        <form id="lead-form" class="space-y-3 text-xs">
+                            <div>
+                                <label class="block font-semibold text-slate-600 mb-1">Company Name *</label>
+                                <input type="text" id="form-company" required placeholder="e.g. Acme Corp" class="w-full border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-brand-400">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block font-semibold text-slate-600 mb-1">Industry</label>
+                                    <select id="form-industry" class="w-full border border-slate-200 rounded-lg p-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brand-400">
+                                        <option value="Tech">Tech</option>
+                                        <option value="Finance">Finance</option>
+                                        <option value="Healthcare">Healthcare</option>
+                                        <option value="Retail">Retail</option>
+                                        <option value="Manufacturing">Manufacturing</option>
+                                        <option value="Education">Education</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-slate-600 mb-1">Company Size (Emp)</label>
+                                    <input type="number" id="form-size" placeholder="e.g. 500" value="500" class="w-full border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-brand-400">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-600 mb-1">Location</label>
+                                <input type="text" id="form-location" placeholder="e.g. Chicago, IL" class="w-full border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-brand-400">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block font-semibold text-slate-600 mb-1">HR Decision Maker *</label>
+                                    <input type="text" id="form-contactName" required placeholder="e.g. Jane Doe" class="w-full border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-brand-400">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-slate-600 mb-1">Corporate Title</label>
+                                    <input type="text" id="form-contactTitle" placeholder="e.g. Chief People Officer" value="VP of HR" class="w-full border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-brand-400">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block font-semibold text-slate-600 mb-1">Email Address</label>
+                                    <input type="email" id="form-email" placeholder="e.g. hr@company.com" class="w-full border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-brand-400">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-slate-600 mb-1">Direct Phone</label>
+                                    <input type="text" id="form-phone" placeholder="e.g. 555-0199" class="w-full border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-brand-400">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-600 mb-1">Wellness Interest & Internal Notes</label>
+                                <textarea id="form-notes" rows="2" placeholder="e.g. High pressure corporate environment. High demand for mindfulness." class="w-full border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-brand-400"></textarea>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block font-semibold text-slate-600 mb-1">CRM Status</label>
+                                    <select id="form-status" class="w-full border border-slate-200 rounded-lg p-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brand-400">
+                                        <option value="Lead Detected">Lead Detected</option>
+                                        <option value="Contacted">Contacted</option>
+                                        <option value="Emailed">Emailed</option>
+                                        <option value="Called">Called</option>
+                                        <option value="Meeting Booked">Meeting Booked</option>
+                                        <option value="Proposal Sent">Proposal Sent</option>
+                                        <option value="Closed Won">Closed Won</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-slate-600 mb-1">Wellness Fit Rating</label>
+                                    <select id="form-fit" class="w-full border border-slate-200 rounded-lg p-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brand-400">
+                                        <option value="Excellent">Excellent</option>
+                                        <option value="High" selected>High</option>
+                                        <option value="Medium">Medium</option>
+                                        <option value="Low">Low</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full mt-2 bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-bold py-2.5 px-4 rounded-lg shadow-sm transition-all flex items-center justify-center">
+                                <i class="fa-solid fa-floppy-disk mr-2"></i> Save B2B Lead
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- RIGHT COLUMN (SPANS 2 COLS): ACTIVE LEADS LIST/TABLE -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm lg:col-span-2 overflow-hidden flex flex-col h-[580px]">
+                        <!-- Search & Filtering Header -->
+                        <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+                            <div class="relative flex-1">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                </span>
+                                <input type="text" id="crm-search" oninput="renderCRMLeads()" placeholder="Search by Company, Contact Name, or Industry..." class="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-400">
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <select id="crm-filter-status" onchange="renderCRMLeads()" class="border border-slate-200 rounded-lg p-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand-400">
+                                    <option value="All">All Statuses</option>
+                                    <option value="Lead Detected">Lead Detected</option>
+                                    <option value="Contacted">Contacted</option>
+                                    <option value="Emailed">Emailed</option>
+                                    <option value="Called">Called</option>
+                                    <option value="Meeting Booked">Meeting Booked</option>
+                                    <option value="Proposal Sent">Proposal Sent</option>
+                                    <option value="Closed Won">Closed Won</option>
+                                </select>
+                                <button onclick="exportCRMToCSV()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold py-2 px-3 rounded-lg border border-indigo-200 transition-all flex items-center space-x-1">
+                                    <i class="fa-solid fa-file-csv"></i>
+                                    <span>Export CSV</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- CRM Leads Table -->
+                        <div class="flex-1 overflow-auto">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead class="bg-slate-50 border-b border-slate-200 sticky top-0 uppercase font-bold text-slate-500 tracking-wider">
+                                    <tr>
+                                        <th class="p-4">Company & Location</th>
+                                        <th class="p-4">HR decision maker</th>
+                                        <th class="p-4">Wellness Fit</th>
+                                        <th class="p-4">Lead Status</th>
+                                        <th class="p-4 text-center">Quick Pitch Actions</th>
+                                        <th class="p-4 text-right">Delete</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="crm-table-body" class="divide-y divide-slate-100">
+                                    <!-- Dynamic elements injected here -->
+                                </tbody>
+                            </table>
+                            <div id="crm-empty-state" class="hidden p-12 text-center text-slate-400 flex flex-col items-center justify-center space-y-3">
+                                <i class="fa-solid fa-address-card text-5xl text-slate-200"></i>
+                                <p class="font-medium text-slate-500">No matching enterprise leads found in the CRM.</p>
+                                <p class="text-xs text-slate-400 max-w-sm">Create a manual lead on the left, or use our Mock AI Finder to discover and capture corporate targets instantly!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- VIEW 2: MOCK AI FINDER / SCRAPER -->
+            <section id="view-prospector" class="tab-content hidden space-y-6">
+                <!-- Informational banner -->
+                <div class="bg-gradient-to-r from-brand-900 to-slate-900 rounded-xl p-6 text-white shadow-md relative overflow-hidden">
+                    <div class="absolute right-0 bottom-0 opacity-10 translate-y-4 translate-x-4">
+                        <i class="fa-solid fa-brain text-9xl"></i>
+                    </div>
+                    <div class="relative z-10 space-y-2 max-w-2xl">
+                        <span class="text-[10px] bg-brand-500 text-white font-extrabold uppercase px-2.5 py-0.5 rounded-full">Corporate Scraping AI</span>
+                        <h2 class="text-xl font-bold tracking-tight">Enterprise HR Prospect Intelligence Engine</h2>
+                        <p class="text-xs text-brand-100">
+                            Search across corporate sectors and geographies to scrape realistic targets. Our engine parses real-time-like simulations of organization structures to isolate HR Decision Makers, Director of Well-being, and VP level personnel, alongside company size and location details.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Input search filters and results -->
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                    <!-- Left search panel -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 text-xs">
+                        <h4 class="font-bold text-slate-800 flex items-center text-sm border-b border-slate-100 pb-3">
+                            <i class="fa-solid fa-sliders text-brand-500 mr-2"></i> Scraping Parameters
+                        </h4>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block font-semibold text-slate-600 mb-1">Corporate Industry / Vertical</label>
+                                <select id="search-industry" class="w-full border border-slate-200 rounded-lg p-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brand-400">
+                                    <option value="All">All Sectors</option>
+                                    <option value="Tech">Tech / SaaS Hubs</option>
+                                    <option value="Finance">Finance & Wall St Investment Bankers</option>
+                                    <option value="Healthcare">Healthcare Systems & Pharmaceuticals</option>
+                                    <option value="Retail">Retail Giants & E-commerce Headquarters</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-600 mb-1">Company Size Category</label>
+                                <select id="search-size" class="w-full border border-slate-200 rounded-lg p-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brand-400">
+                                    <option value="All">All Scale Categories</option>
+                                    <option value="Mega">Mega-Enterprises (5000+ employees)</option>
+                                    <option value="Large">Large Corporate (1000 - 4999 employees)</option>
+                                    <option value="Mid">Medium Corporate (200 - 999 employees)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-600 mb-1">Geographic HQ Location</label>
+                                <input type="text" id="search-location" placeholder="e.g. New York, Chicago, SF" class="w-full border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-brand-400">
+                            </div>
+                            <button onclick="triggerMockSearch()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-lg shadow-sm transition-all flex items-center justify-center">
+                                <i class="fa-solid fa-network-wired mr-2"></i> Scrape HR Decision Makers
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Search Results Panel (Spans 3 cols) -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm lg:col-span-3 flex flex-col h-[500px]">
+                        <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs font-semibold">
+                            <span id="results-count" class="text-slate-500">Search for corporate directories using the filters on the left.</span>
+                            <button id="add-all-btn" onclick="bulkAddProspects()" class="hidden bg-brand-500 hover:bg-brand-600 text-white font-bold py-1.5 px-3 rounded-md transition-all flex items-center space-x-1 shadow-sm">
+                                <i class="fa-solid fa-file-import"></i>
+                                <span>Import All to CRM</span>
+                            </button>
+                        </div>
+
+                        <div class="flex-1 overflow-auto" id="results-container">
+                            <!-- Empty Initial State -->
+                            <div class="p-12 text-center text-slate-400 flex flex-col items-center justify-center h-full space-y-3">
+                                <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-300 text-2xl animate-pulse">
+                                    <i class="fa-solid fa-radar"></i>
+                                </div>
+                                <h5 class="font-bold text-slate-600">Prospect Intelligence Engine Idle</h5>
+                                <p class="text-xs text-slate-400 max-w-sm">Select your targeting criteria on the left and click 'Scrape' to scan simulated databases of major corporate giants.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: DYNAMIC B2B PITCH EMAIL DRAFTS -->
+            <section id="view-emails" class="tab-content hidden space-y-6">
+                <!-- Informational Alert -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Dynamic B2B Wellness Outreach Personalization</h4>
+                            <p class="text-slate-500">Choose an active lead from the list on the left, select a pitch template, and watch variables substitute in real-time. Use these sequences to book high-value pitches with enterprise human resources leaders.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template Selector & Lead Association -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Left: Select a Lead and Template -->
+                    <div class="space-y-6 text-xs">
+                        <!-- Active Lead Select Card -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                            <h4 class="font-bold text-slate-800 flex items-center text-sm border-b border-slate-100 pb-2.5">
+                                <i class="fa-solid fa-user-check text-indigo-500 mr-2"></i> 1. Select Target CRM Lead
+                            </h4>
+                            <div>
+                                <label class="block font-semibold text-slate-600 mb-1">Target Company & HR Contact</label>
+                                <select id="email-lead-select" onchange="updateDynamicEmail()" class="w-full border border-slate-200 rounded-lg p-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 font-medium">
+                                    <!-- Dynamic options injected here -->
+                                </select>
+                            </div>
+                            <div id="email-selected-lead-details" class="p-3 bg-slate-50 rounded-lg border border-slate-100 space-y-1 text-[11px] text-slate-600">
+                                <!-- Details rendered here -->
+                            </div>
+                        </div>
+
+                        <!-- Choose Pitch Hook Card -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                            <h4 class="font-bold text-slate-800 flex items-center text-sm border-b border-slate-100 pb-2.5">
+                                <i class="fa-solid fa-list-ol text-emerald-500 mr-2"></i> 2. Choose Pitch Angle & Hook
+                            </h4>
+                            <div class="space-y-2">
+                                <label class="flex items-start space-x-3 p-3 bg-brand-50 border border-brand-200 rounded-lg cursor-pointer transition-all hover:bg-brand-50/70">
+                                    <input type="radio" name="email-template-id" value="roi" checked onchange="updateDynamicEmail()" class="mt-0.5 text-brand-600 focus:ring-brand-400">
+                                    <div>
+                                        <p class="font-bold text-slate-800">The Financial ROI Pitch</p>
+                                        <p class="text-[10px] text-slate-500">Focuses heavily on absenteeism math, turnover reductions, and healthcare premiums cost offsets.</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-start space-x-3 p-3 bg-white border border-slate-200 rounded-lg cursor-pointer transition-all hover:bg-slate-50">
+                                    <input type="radio" name="email-template-id" value="stress" onchange="updateDynamicEmail()" class="mt-0.5 text-brand-600 focus:ring-brand-400">
+                                    <div>
+                                        <p class="font-bold text-slate-800">The Mental Health & Stress Relief Pitch</p>
+                                        <p class="text-[10px] text-slate-500">Pitches mindfulness, mental exhaustion support, and building a flourishing work culture.</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-start space-x-3 p-3 bg-white border border-slate-200 rounded-lg cursor-pointer transition-all hover:bg-slate-50">
+                                    <input type="radio" name="email-template-id" value="challenge" onchange="updateDynamicEmail()" class="mt-0.5 text-brand-600 focus:ring-brand-400">
+                                    <div>
+                                        <p class="font-bold text-slate-800">The Team Fitness Challenge Hook</p>
+                                        <p class="text-[10px] text-slate-500">Promotes employee engagement, company wide activity contests, and energetic physical vitality.</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Dynamic Editor & Live Copy (Spans 2 cols) -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm lg:col-span-2 overflow-hidden flex flex-col h-[520px]">
+                        <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs">
+                            <span class="font-bold text-slate-700 uppercase tracking-wider">Live Personalization Output Preview</span>
+                            <div class="flex items-center space-x-2">
+                                <button onclick="copyEmailToClipboard()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold py-1.5 px-3 rounded-md transition-all flex items-center space-x-1.5 shadow-sm">
+                                    <i class="fa-solid fa-copy"></i>
+                                    <span>Copy Email</span>
+                                </button>
+                                <button onclick="simulateSendEmail()" class="bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-bold py-1.5 px-3 rounded-md shadow-sm transition-all flex items-center space-x-1.5">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>Simulate Send & Log</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-6 space-y-4 flex-1 overflow-y-auto text-xs font-mono bg-slate-950 text-slate-300">
+                            <div>
+                                <span class="text-slate-500 uppercase font-semibold text-[10px] block mb-1">Email Subject:</span>
+                                <div id="email-subject-box" class="p-3 bg-slate-900 border border-slate-800 rounded-lg font-bold text-white text-sm">
+                                    Subject line goes here...
+                                </div>
+                            </div>
+                            <div class="h-[310px] overflow-y-auto">
+                                <span class="text-slate-500 uppercase font-semibold text-[10px] block mb-1">Email Body:</span>
+                                <div id="email-body-box" class="p-4 bg-slate-900 border border-slate-800 rounded-lg whitespace-pre-wrap leading-relaxed">
+                                    Body content goes here...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: COLD CALLING SCRIPTS -->
+            <section id="view-scripts" class="tab-content hidden space-y-6">
+                <!-- Instruction Header -->
+                <div class="bg-indigo-900 text-indigo-100 p-6 rounded-xl shadow-md relative overflow-hidden">
+                    <div class="absolute right-0 bottom-0 opacity-10 translate-y-4 translate-x-4">
+                        <i class="fa-solid fa-headset text-9xl"></i>
+                    </div>
+                    <div class="relative z-10 space-y-2 max-w-2xl text-xs">
+                        <span class="text-[10px] bg-indigo-500 text-white font-extrabold uppercase px-2.5 py-0.5 rounded-full">Interactive Pitch Guide</span>
+                        <h2 class="text-xl font-bold tracking-tight text-white">Cold Calling Corporate HR Decision Makers</h2>
+                        <p>
+                            Corporate Wellness is highly personal yet heavily numbers-driven. HR leaders receive countless pitches daily. When cold calling, bypass general receptionist filters, address decision-makers by name, reference actual workforce challenges, and handle objections instantly.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Live Script Flow & Objection Cards -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Left: Interactive Live Script -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 text-xs">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <h4 class="font-bold text-slate-800 text-base flex items-center">
+                                <i class="fa-solid fa-microphone text-brand-500 mr-2"></i> Corporate Pitch Script Flow
+                            </h4>
+                            <span class="text-[10px] bg-brand-50 text-brand-700 font-extrabold uppercase px-2 py-0.5 rounded">Live Telephony</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Hook / intro -->
+                            <div class="p-3 border-l-4 border-brand-500 bg-brand-50/50 space-y-1">
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-brand-500 text-white px-2 py-0.5 font-bold uppercase rounded text-[9px]">STEP 1</span>
+                                    <h5 class="font-bold text-slate-800">The Professional Opener</h5>
+                                </div>
+                                <p class="text-slate-600 leading-relaxed text-[11px]">
+                                    "Hi <span class="bg-amber-100 text-amber-800 font-semibold px-1 rounded">{Contact Name}</span>, my name is John from PulseFlow. I was reading about <span class="bg-amber-100 text-amber-800 font-semibold px-1 rounded">{Company}</span>'s focus on team well-being. I wanted to see who on your end is spearheading benefits and reducing health-related absenteeism this quarter?"
+                                </p>
+                            </div>
+
+                            <!-- Value prop -->
+                            <div class="p-3 border-l-4 border-indigo-500 bg-indigo-50/40 space-y-1">
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-indigo-500 text-white px-2 py-0.5 font-bold uppercase rounded text-[9px]">STEP 2</span>
+                                    <h5 class="font-bold text-slate-800">The Micro-ROI Statement</h5>
+                                </div>
+                                <p class="text-slate-600 leading-relaxed text-[11px]">
+                                    "Most enterprises we support like <span class="bg-amber-100 text-amber-800 font-semibold px-1 rounded">{Company}</span> with over <span class="bg-amber-100 text-amber-800 font-semibold px-1 rounded">{Size} employees</span> see an average loss of over $300,000 annually purely in sick days. We've developed a custom medical-grade wellness and ergonomics audit program that cuts those absenteeism rates by 22% in the first 6 months. We do this by launching interactive team challenges and stress reduction clinics."
+                                </p>
+                            </div>
+
+                            <!-- Call to Action -->
+                            <div class="p-3 border-l-4 border-emerald-500 bg-emerald-50/40 space-y-1">
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-emerald-500 text-white px-2 py-0.5 font-bold uppercase rounded text-[9px]">STEP 3</span>
+                                    <h5 class="font-bold text-slate-800">The Hard CTA</h5>
+                                </div>
+                                <p class="text-slate-600 leading-relaxed text-[11px]">
+                                    "I know your calendar is packed, so I'm not looking to sell you anything right now. I'd love to grab exactly 10 minutes next Tuesday or Wednesday morning to present an interactive ROI dashboard customized for <span class="bg-amber-100 text-amber-800 font-semibold px-1 rounded">{Company}</span>. Would Tuesday at 9:30 AM work for you?"
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Active Lead dropdown connection inside script -->
+                        <div class="mt-4 p-3 bg-slate-50 border border-slate-100 rounded-lg space-y-2">
+                            <label class="block font-semibold text-slate-600 text-[10px] uppercase">Link Active Script to CRM Lead</label>
+                            <select id="script-lead-select" onchange="updateScriptPlaceholders()" class="w-full border border-slate-200 rounded-md p-1.5 bg-white text-xs">
+                                <!-- Filled dynamically -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Right: Interactive HR Objection Handling Flow -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 text-xs">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <h4 class="font-bold text-slate-800 text-base flex items-center">
+                                <i class="fa-solid fa-shield-halved text-rose-500 mr-2"></i> HR Objection Rebuttal Trainer
+                            </h4>
+                            <span class="text-[10px] bg-rose-50 text-rose-700 font-extrabold uppercase px-2 py-0.5 rounded">Objection Handler</span>
+                        </div>
+                        <p class="text-slate-500 text-[11px] mb-2">Click any typical objection below to reveal the optimal B2B corporate rebuttal strategy designed to secure the discovery meeting:</p>
+
+                        <div class="space-y-3">
+                            <!-- Objection 1 -->
+                            <div class="border border-slate-200 rounded-lg overflow-hidden">
+                                <button onclick="toggleObjection(1)" class="w-full flex items-center justify-between p-3.5 bg-slate-50 hover:bg-slate-100 font-bold text-slate-700 text-left transition-all">
+                                    <span>"We already have an Employee Assistance Program (EAP) in place."</span>
+                                    <i id="obj-icon-1" class="fa-solid fa-chevron-down transition-transform"></i>
+                                </button>
+                                <div id="obj-answer-1" class="hidden p-4 bg-white border-t border-slate-100 leading-relaxed text-slate-600 space-y-2">
+                                    <p class="font-semibold text-rose-600 text-[10px] uppercase tracking-wider"><i class="fa-solid fa-reply mr-1"></i> The Rebuttal:</p>
+                                    <p class="text-[11px]">
+                                        "That’s fantastic to hear, and it tells me you prioritize your workforce's health! However, typical industry EAPs average a less than 5% participation rate because they are mostly reactive when crises occur. PulseFlow is a <strong>proactive wellness ecosystem</strong>. Our average employee engagement sits at 78% because we utilize active team challenges, live leaderboards, and preventative health assessments. We actually complement existing EAPs and maximize their utilization. Can we look at our ROI metrics on Tuesday?"
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Objection 2 -->
+                            <div class="border border-slate-200 rounded-lg overflow-hidden">
+                                <button onclick="toggleObjection(2)" class="w-full flex items-center justify-between p-3.5 bg-slate-50 hover:bg-slate-100 font-bold text-slate-700 text-left transition-all">
+                                    <span>"We don't have the budget for additional wellness benefits right now."</span>
+                                    <i id="obj-icon-2" class="fa-solid fa-chevron-down transition-transform"></i>
+                                </button>
+                                <div id="obj-answer-2" class="hidden p-4 bg-white border-t border-slate-100 leading-relaxed text-slate-600 space-y-2">
+                                    <p class="font-semibold text-rose-600 text-[10px] uppercase tracking-wider"><i class="fa-solid fa-reply mr-1"></i> The Rebuttal:</p>
+                                    <p class="text-[11px]">
+                                        "I completely appreciate that, and budgets are tighter than ever. That is exactly why I'm reaching out. PulseFlow is structured to be <strong>self-funding within 6 months</strong>. When you reduce health-related absenteeism by 20% and mitigate premium rises, you aren't spending additional budget — you are actually reclaiming lost EBITDA. I would love to show you our exact B2B ROI dashboard showing how we saved a comparable company $140,000 in under a year. If anything, it will give you some valuable corporate absenteeism math to take to your finance team. How does next Wednesday at 10 AM sound?"
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Objection 3 -->
+                            <div class="border border-slate-200 rounded-lg overflow-hidden">
+                                <button onclick="toggleObjection(3)" class="w-full flex items-center justify-between p-3.5 bg-slate-50 hover:bg-slate-100 font-bold text-slate-700 text-left transition-all">
+                                    <span>"Just send over some information/email first and I'll read it."</span>
+                                    <i id="obj-icon-3" class="fa-solid fa-chevron-down transition-transform"></i>
+                                </button>
+                                <div id="obj-answer-3" class="hidden p-4 bg-white border-t border-slate-100 leading-relaxed text-slate-600 space-y-2">
+                                    <p class="font-semibold text-rose-600 text-[10px] uppercase tracking-wider"><i class="fa-solid fa-reply mr-1"></i> The Rebuttal:</p>
+                                    <p class="text-[11px]">
+                                        "I would be glad to send an email! However, because every company's healthcare data, employee stress indices, and regional benefits setup are entirely unique, any generic PDF I send wouldn't represent the true potential value. I can draft a fully customized corporate wellness proposal and ROI analysis for <span class="bg-amber-100 text-amber-800 font-semibold px-1 rounded inline-block">{Company}</span> in a quick 10-minute web presentation. Can we lock in Tuesday morning, or would Wednesday afternoon be a better fit?"
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: WELLNESS ROI CALCULATOR -->
+            <section id="view-calculator" class="tab-content hidden space-y-6">
+                <!-- Informational Header -->
+                <div class="bg-gradient-to-r from-emerald-900 to-teal-900 rounded-xl p-6 text-white shadow-md relative overflow-hidden">
+                    <div class="absolute right-0 bottom-0 opacity-10 translate-y-4 translate-x-4">
+                        <i class="fa-solid fa-chart-pie text-9xl"></i>
+                    </div>
+                    <div class="relative z-10 space-y-2 max-w-2xl text-xs">
+                        <span class="text-[10px] bg-brand-400 text-teal-950 font-extrabold uppercase px-2.5 py-0.5 rounded-full">Pitch Enablement Tool</span>
+                        <h2 class="text-xl font-bold tracking-tight text-white">B2B Wellness Program ROI Simulator</h2>
+                        <p>
+                            Presenting wellness as a fluffy benefit doesn't convert modern HR and Finance leadership. Run the numbers in real-time during your sales pitches to demonstrate the concrete cost of employee absenteeism and how PulseFlow's ergonomics, fitness, and mindfulness program yields significant net annual savings.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Live ROI Calculator & Dashboard -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Left: Parameters Form -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 text-xs">
+                        <h4 class="font-bold text-slate-800 flex items-center text-sm border-b border-slate-100 pb-3">
+                            <i class="fa-solid fa-sliders text-brand-500 mr-2"></i> Company ROI Assumptions
+                        </h4>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block font-semibold text-slate-600 mb-1">Total Employee Count (FTEs)</label>
+                                <input type="number" id="calc-emp-count" oninput="calculateROI()" value="1200" class="w-full border border-slate-200 rounded-lg p-2.5 font-bold focus:outline-none focus:ring-2 focus:ring-brand-400">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-600 mb-1">Average Annual Salary ($)</label>
+                                <input type="number" id="calc-avg-salary" oninput="calculateROI()" value="85000" class="w-full border border-slate-200 rounded-lg p-2.5 font-bold focus:outline-none focus:ring-2 focus:ring-brand-400">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block font-semibold text-slate-600 mb-1">Avg Absenteeism Days/Yr</label>
+                                    <input type="number" id="calc-absent-days" oninput="calculateROI()" value="5.2" step="0.1" class="w-full border border-slate-200 rounded-lg p-2.5 font-bold focus:outline-none focus:ring-2 focus:ring-brand-400">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-slate-600 mb-1">Wellness Program Cost ($/PEPM)</label>
+                                    <input type="number" id="calc-pepm-cost" oninput="calculateROI()" value="12" class="w-full border border-slate-200 rounded-lg p-2.5 font-bold focus:outline-none focus:ring-2 focus:ring-brand-400">
+                                    <p class="text-[9px] text-slate-400 mt-1">Per Employee Per Month</p>
+                                </div>
+                            </div>
+                            <div class="p-3.5 bg-slate-50 border border-slate-100 rounded-lg space-y-2 text-[11px] text-slate-500">
+                                <p class="font-bold text-slate-700 uppercase tracking-widest text-[9px]"><i class="fa-solid fa-circle-info mr-1"></i> Standard B2B Formulas Used:</p>
+                                <ul class="list-disc list-inside space-y-1">
+                                    <li>Absenteeism cost = FTEs × Avg Salary / 260 days × Absentee Days.</li>
+                                    <li>PulseFlow reduction in absenteeism = 22%.</li>
+                                    <li>Estimated Corporate Turnover savings included.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Calculator Dashboard Output (Spans 2 cols) -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Key metrics showcase -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-rose-500 bg-rose-50 px-2 py-0.5 rounded self-start">Cost of Inaction</span>
+                                <div class="mt-4">
+                                    <p class="text-xs text-slate-400 font-medium">Estimated Annual Absenteeism Cost</p>
+                                    <h3 id="roi-absent-cost" class="text-3xl font-black text-slate-800 mt-1">$0</h3>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-tr from-brand-500 to-brand-600 p-5 rounded-xl text-white shadow-md flex flex-col justify-between">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-brand-900 bg-brand-200 px-2 py-0.5 rounded self-start">Expected Returns</span>
+                                <div class="mt-4">
+                                    <p class="text-xs text-brand-200 font-medium">Estimated Net Annual Corporate Savings</p>
+                                    <h3 id="roi-net-savings" class="text-3xl font-black mt-1">$0</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- detailed financial summary -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 text-xs">
+                            <h4 class="font-bold text-slate-800 text-sm border-b border-slate-100 pb-3 flex items-center justify-between">
+                                <span><i class="fa-solid fa-chart-bar text-brand-500 mr-2"></i> B2B Wellness Savings Breakdown</span>
+                                <span class="text-[10px] bg-emerald-50 text-emerald-700 font-extrabold uppercase px-2 py-0.5 rounded-full" id="roi-percentage-pill">310% Net ROI</span>
+                            </h4>
+
+                            <div class="space-y-3.5">
+                                <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                                    <span class="text-slate-500 font-medium">Gross Absenteeism Cost:</span>
+                                    <span id="roi-breakdown-absent" class="font-bold text-slate-700">$0</span>
+                                </div>
+                                <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                                    <span class="text-slate-500 font-medium">Absenteeism Cost Reclaimed (22% Drop):</span>
+                                    <span id="roi-breakdown-reclaimed" class="font-bold text-emerald-600">-$0</span>
+                                </div>
+                                <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                                    <span class="text-slate-500 font-medium">Estimated Employee Retention & Turnover Savings:</span>
+                                    <span id="roi-breakdown-turnover" class="font-bold text-emerald-600">-$0</span>
+                                </div>
+                                <div class="flex justify-between items-center pb-2 border-b border-slate-100 bg-slate-50 p-2 rounded">
+                                    <span class="text-slate-700 font-semibold">Total Estimated Annual Benefits Reclaimed:</span>
+                                    <span id="roi-breakdown-total-benefits" class="font-black text-slate-800">$0</span>
+                                </div>
+                                <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                                    <span class="text-slate-500 font-medium">Estimated PulseFlow Program Cost (PEPM):</span>
+                                    <span id="roi-breakdown-program-cost" class="font-bold text-slate-700">$0</span>
+                                </div>
+                                <div class="flex justify-between items-center pt-2">
+                                    <span class="text-slate-800 font-extrabold text-sm">Net Annual Profit Reclaimed:</span>
+                                    <span id="roi-breakdown-net" class="font-black text-brand-600 text-lg">$0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 6: WELLNESS PROGRAM DECK & PROPOSAL -->
+            <section id="view-deck" class="tab-content hidden space-y-6">
+                <!-- Informational Alert -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between text-xs">
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-slate-800">Corporate Wellness Solution Portfolio</h4>
+                        <p class="text-slate-500">Provide prospective corporate clients with an interactive overview of physical, mental, and spatial wellness offerings tailored to modern workforce challenges.</p>
+                    </div>
+                </div>
+
+                <!-- Showcase tabs -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-xs">
+                    <!-- Cards -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4 hover:border-brand-400 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h5 class="font-bold text-slate-800 text-sm">Mindfulness & Mental Fitness Clinics</h5>
+                            <p class="text-slate-500 leading-relaxed text-[11px]">
+                                Weekly live-guided virtual and on-site meditation, somatic breathing, and stress regulation clinics led by certified mindfulness specialists. Includes an on-demand mental focus library.
+                            </p>
+                        </div>
+                        <ul class="space-y-1.5 text-[10px] text-slate-600 bg-slate-50 p-2.5 rounded-lg font-medium">
+                            <li><i class="fa-solid fa-check text-brand-500 mr-1.5"></i> Reduces burn-out rate by 34%</li>
+                            <li><i class="fa-solid fa-check text-brand-500 mr-1.5"></i> Increases daily concentration indices</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4 hover:border-indigo-400 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-person-running"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h5 class="font-bold text-slate-800 text-sm">Corporate Fitness Challenges</h5>
+                            <p class="text-slate-500 leading-relaxed text-[11px]">
+                                Interactive, department-level fitness tracking challenges. Employees utilize wearable integrations to join step counts, distance races, and high-energy activity challenges with rewards.
+                            </p>
+                        </div>
+                        <ul class="space-y-1.5 text-[10px] text-slate-600 bg-slate-50 p-2.5 rounded-lg font-medium">
+                            <li><i class="fa-solid fa-check text-indigo-500 mr-1.5"></i> Boosts employee camaraderie</li>
+                            <li><i class="fa-solid fa-check text-indigo-500 mr-1.5"></i> Lowers premium risk metrics</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4 hover:border-emerald-400 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-chair"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h5 class="font-bold text-slate-800 text-sm">Ergonomics & Posture Audits</h5>
+                            <p class="text-slate-500 leading-relaxed text-[11px]">
+                                Interactive spinal ergonomics counseling and workplace workstation evaluations. Provides concrete solutions to repetitive strain injuries, eye fatigue, and back problems.
+                            </p>
+                        </div>
+                        <ul class="space-y-1.5 text-[10px] text-slate-600 bg-slate-50 p-2.5 rounded-lg font-medium">
+                            <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Prevents chronic back issues</li>
+                            <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Cuts musculoskeletal injury claims</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4 hover:border-purple-400 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h5 class="font-bold text-slate-800 text-sm">Preventative Health Screenings</h5>
+                            <p class="text-slate-500 leading-relaxed text-[11px]">
+                                Biometric and cardiometabolic screenings on-site. Offers key insights on early indicators for high blood pressure, diabetes, stress indices, and lifestyle health coaching.
+                            </p>
+                        </div>
+                        <ul class="space-y-1.5 text-[10px] text-slate-600 bg-slate-50 p-2.5 rounded-lg font-medium">
+                            <li><i class="fa-solid fa-check text-purple-500 mr-1.5"></i> Early clinical risk prevention</li>
+                            <li><i class="fa-solid fa-check text-purple-500 mr-1.5"></i> Tangible drop in insurance costs</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Structured Proposal Preview -->
+                <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden text-xs">
+                    <div class="p-4 bg-slate-50 border-b border-slate-200 font-bold text-slate-700 uppercase tracking-wider">
+                        Custom B2B Wellness Proposal Outline for HR Teams
+                    </div>
+                    <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6 leading-relaxed">
+                        <div class="space-y-2">
+                            <h6 class="font-extrabold text-brand-600 uppercase text-[10px] tracking-widest">Phase 1: Diagnostic</h6>
+                            <p class="font-bold text-slate-800 text-[13px]">Corporate Wellness Audits</p>
+                            <p class="text-slate-500 text-[11px]">We survey employees, run basic posture assessments, analyze health claims indices, and pinpoint key wellness opportunities unique to the corporate sector and location.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <h6 class="font-extrabold text-indigo-600 uppercase text-[10px] tracking-widest">Phase 2: Deployment</h6>
+                            <p class="font-bold text-slate-800 text-[13px]">Ecosystem Activation</p>
+                            <p class="text-slate-500 text-[11px]">Deploy the custom-branded PulseFlow portal, assign dedicated somatic coaches, kickstart step challenges, and open the live stress mitigation webinars and clinics.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <h6 class="font-extrabold text-emerald-600 uppercase text-[10px] tracking-widest">Phase 3: Measurement</h6>
+                            <p class="font-bold text-slate-800 text-[13px]">ROI & Metrics Reporting</p>
+                            <p class="text-slate-500 text-[11px]">Provide quarterly, anonymized workforce engagement indices, absenteeism reduction charts, estimated healthcare savings calculations, and team cohesion scores.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Custom Frontend Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
